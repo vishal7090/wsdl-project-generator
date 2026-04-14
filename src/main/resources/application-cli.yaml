@@ -1,0 +1,6 @@
+# CLI mode (first arg "codegen"): no servlet container — disable MCP server auto-config.
+spring:
+  ai:
+    mcp:
+      server:
+        enabled: false

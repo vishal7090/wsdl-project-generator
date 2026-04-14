@@ -1,0 +1,34 @@
+# Server mode (default): run the JAR with no leading "codegen" argument.
+# CLI mode (no web server): first argument must be "codegen", then Picocli subcommands, e.g.
+#   java -jar wsdl-project-generator.jar codegen sync -f path/to.wsdl -o out.zip
+#   java -jar wsdl-project-generator.jar codegen sync -u https://host/service?wsdl -o out.zip
+# Remote URLs require app.codegen.allowed-url-hosts (or dangerously-allow-all-remote-hosts).
+# Spring AI MCP server (WebMVC). See https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html
+# Streamable-HTTP transport (Spring blog 2025/09/16). Use SSE by setting protocol: SSE if your client requires it.
+spring:
+  application:
+    name: wsdl-project-generator
+  mvc:
+    problemdetail:
+      enabled: true
+  ai:
+    mcp:
+      server:
+        enabled: true
+        type: SYNC
+        protocol: STREAMABLE
+        annotation-scanner:
+          enabled: true
+
+app:
+  codegen:
+    # ZIPs and job workspaces live under this folder (e.g. generated/jobs/, generated/mcp-exports/), not target/
+    work-root: generated
+    job-ttl: 1h
+    cleanup-interval-ms: 60000
+    async-pool-size: 4
+    allowed-url-hosts: []
+    dangerously-allow-all-remote-hosts: false
+    url-connect-timeout: 30s
+    url-read-timeout: 60s
+    max-remote-wsdl-size: 5MB
